@@ -1,0 +1,216 @@
+<!DOCTYPE html>
+<html lang="pt-pt">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Digicar - Planeamento Mensal</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap');
+        
+        :root {
+            --brand-orange: #f97316;
+            --bg-black: #000000;
+        }
+
+        body { 
+            font-family: 'Plus Jakarta Sans', sans-serif; 
+            background-color: var(--bg-black); 
+            color: #ffffff;
+            margin: 0;
+            padding: 0;
+        }
+
+        .task-row {
+            transition: all 0.2s ease;
+            border-bottom: 1px solid #1a1a1a;
+        }
+
+        .task-row:hover {
+            background-color: rgba(255, 255, 255, 0.02);
+        }
+
+        .checkbox-custom {
+            appearance: none;
+            width: 24px;
+            height: 24px;
+            border: 2px solid #333;
+            border-radius: 6px;
+            background-color: transparent;
+            cursor: pointer;
+            position: relative;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+        }
+
+        .checkbox-custom:checked {
+            background-color: #38bdf8;
+            border-color: #38bdf8;
+        }
+
+        .checkbox-custom:checked::after {
+            content: "\f00c";
+            font-family: "Font Awesome 5 Free";
+            font-weight: 900;
+            color: white;
+            font-size: 12px;
+        }
+
+        .tag {
+            font-size: 9px;
+            font-weight: 900;
+            padding: 4px 12px;
+            border-radius: 4px;
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
+            min-width: 110px;
+            text-align: center;
+        }
+
+        /* Cores das Tags */
+        .tag-important { background: #f97316; color: white; }
+        .tag-commercial { background: #333; color: #aaa; }
+        .tag-marketing { background: #333; color: #aaa; }
+        .tag-gestao { background: #333; color: #aaa; }
+        .tag-challenge { background: #f43f5e; color: white; }
+        .tag-sazonal { background: #a855f7; color: white; } /* Cor roxa para Carnaval */
+
+        .task-title {
+            font-size: 0.9rem;
+            letter-spacing: 0.025em;
+        }
+
+        .task-desc {
+            font-size: 0.8rem;
+            color: #71717a;
+            line-height: 1.4;
+        }
+
+        /* Estilo Concluído */
+        .task-row.completed {
+            opacity: 0.4;
+        }
+        .task-row.completed .task-title {
+            text-decoration: line-through;
+        }
+    </style>
+</head>
+<body class="antialiased min-h-screen p-6 md:p-12 lg:p-20">
+
+    <div class="max-w-4xl mx-auto">
+        <!-- Cabeçalho Central -->
+        <header class="text-center mb-16">
+            <h1 class="text-4xl md:text-5xl font-black tracking-tighter uppercase mb-4 text-white">
+                PLANEAMENTO MENSAL | DIGICAR
+            </h1>
+            <p class="text-zinc-500 font-bold text-sm md:text-base uppercase tracking-[0.3em]">
+                Acções Prioritárias para Escala e Conversão
+            </p>
+        </header>
+
+        <!-- Container do Plano de Acção -->
+        <section class="bg-[#0f0f0f] rounded-2xl border border-zinc-800 shadow-2xl overflow-hidden">
+            <div class="p-8 border-b border-zinc-800 flex items-center gap-4 bg-[#141414]">
+                <i class="fas fa-rocket text-orange-500 text-xl"></i>
+                <h2 class="text-xl font-black uppercase tracking-tight italic text-white">PLANO DE ACÇÃO</h2>
+            </div>
+
+            <div class="flex flex-col">
+                <!-- TAREFA: Carnaval (NOVO) -->
+                <div class="task-row p-6 flex items-center gap-6 bg-purple-500/5">
+                    <input type="checkbox" class="checkbox-custom">
+                    <div class="flex-1">
+                        <h4 class="task-title text-purple-400 font-black uppercase italic">Aplicar Ação de Carnaval</h4>
+                        <p class="task-desc font-medium italic mt-1 text-zinc-300">Desenvolver campanha temática e ofertas exclusivas para o período festivo, focando em atrair fluxo para a loja.</p>
+                    </div>
+                    <span class="tag tag-sazonal">Sazonal</span>
+                </div>
+
+                <!-- TAREFA: Novos Integrantes -->
+                <div class="task-row p-6 flex items-center gap-6">
+                    <input type="checkbox" class="checkbox-custom">
+                    <div class="flex-1">
+                        <h4 class="task-title text-orange-500 font-black uppercase italic">Desenvolvimento: Gabriel e Diogo (Novos)</h4>
+                        <p class="task-desc font-medium italic mt-1 text-white">Fazer com que iniciem o processo de ligação activa e posicionamento digital (redes sociais).</p>
+                    </div>
+                    <span class="tag tag-important">Gestão / RH</span>
+                </div>
+
+                <!-- TAREFA: Bloco de Ligações -->
+                <div class="task-row p-6 flex items-center gap-6">
+                    <input type="checkbox" class="checkbox-custom">
+                    <div class="flex-1">
+                        <h4 class="task-title text-white font-black uppercase italic">Bloco de Ligações (Método MAPA)</h4>
+                        <p class="task-desc italic mt-1">Execução focada para atrair leads e reverter a baixa de vendas através de agendamentos activos.</p>
+                    </div>
+                    <span class="tag tag-commercial">Comercial</span>
+                </div>
+
+                <!-- TAREFA: Provas Sociais -->
+                <div class="task-row p-6 flex items-center gap-6">
+                    <input type="checkbox" class="checkbox-custom">
+                    <div class="flex-1">
+                        <h4 class="task-title text-white font-black uppercase italic">Fazer Provas Sociais em Vídeos</h4>
+                        <p class="task-desc italic mt-1">Gravar depoimentos de clientes durante a entrega dos veículos para fortalecer a autoridade digital da loja.</p>
+                    </div>
+                    <span class="tag tag-marketing">Marketing</span>
+                </div>
+
+                <!-- TAREFA: Live -->
+                <div class="task-row p-6 flex items-center gap-6">
+                    <input type="checkbox" class="checkbox-custom">
+                    <div class="flex-1">
+                        <h4 class="task-title text-white font-black uppercase italic">Live e Vendas de Oportunidade</h4>
+                        <p class="task-desc italic mt-1">Realizar live de estoque e criar conteúdos focados em oportunidades únicas (senso de urgência).</p>
+                    </div>
+                    <span class="tag tag-commercial">Estratégico</span>
+                </div>
+
+                <!-- TAREFA: Contratação SDR -->
+                <div class="task-row p-6 flex items-center gap-6">
+                    <input type="checkbox" class="checkbox-custom">
+                    <div class="flex-1">
+                        <h4 class="task-title text-white font-black uppercase italic">Contratação de SDR – Recrutamento Ativo</h4>
+                        <p class="task-desc italic mt-1">Divulgação estratégica nos Stories e triagem ativa em portais para expansão da equipa.</p>
+                    </div>
+                    <span class="tag tag-gestao">RH / Expansão</span>
+                </div>
+
+                <!-- DESAFIO: GIDEÃO -->
+                <div class="task-row p-6 flex items-center gap-6 bg-rose-500/5 border-b-0">
+                    <input type="checkbox" class="checkbox-custom">
+                    <div class="flex-1">
+                        <h4 class="task-title text-rose-500 font-black uppercase italic">Gideão em Todas as Rotinas</h4>
+                        <p class="task-desc italic mt-1 text-rose-200/60 font-bold">Desafio: Integrar a Inteligência Automotiva em todos os processos da loja.</p>
+                    </div>
+                    <span class="tag tag-challenge">Desafio</span>
+                </div>
+            </div>
+        </section>
+
+        <!-- Footer -->
+        <footer class="mt-16 text-center">
+            <p class="text-zinc-700 text-[10px] font-black uppercase tracking-[0.5em]">
+                Digicar Multimarcas | Inteligência Automotiva G30
+            </p>
+        </footer>
+    </div>
+
+    <script>
+        // Lógica para marcar como concluído visualmente
+        document.querySelectorAll('.checkbox-custom').forEach(checkbox => {
+            checkbox.addEventListener('change', function() {
+                const row = this.closest('.task-row');
+                if (this.checked) {
+                    row.classList.add('completed');
+                } else {
+                    row.classList.remove('completed');
+                }
+            });
+        });
+    </script>
+</body>
+</html>
